@@ -1,0 +1,405 @@
+VisionAssist-AI/
++-- .github/
+|   +-- workflows/
+|   |   \-- ci.yml
+|   \-- README.md
++-- .vscode/
+|   +-- extensions.json
+|   +-- README.md
+|   \-- settings.json
++-- ai/
+|   +-- agents/
+|   |   +-- evaluation/
+|   |   |   +-- __init__.py
+|   |   |   \-- evaluate.py
+|   |   +-- mcp/
+|   |   |   +-- __init__.py
+|   |   |   \-- client.py
+|   |   +-- memory/
+|   |   |   +-- __init__.py
+|   |   |   \-- store.py
+|   |   +-- tools/
+|   |   |   +-- __init__.py
+|   |   |   \-- registry.py
+|   |   +-- __init__.py
+|   |   +-- communication_agent.py
+|   |   +-- knowledge_agent.py
+|   |   +-- orchestrator.py
+|   |   +-- perception_agent.py
+|   |   \-- safety_agent.py
+|   +-- computer_vision/
+|   |   +-- depth_estimation/
+|   |   |   +-- __init__.py
+|   |   |   \-- service.py
+|   |   +-- detection/
+|   |   |   +-- __init__.py
+|   |   |   \-- service.py
+|   |   +-- scene_understanding/
+|   |   |   +-- __init__.py
+|   |   |   \-- scene.py
+|   |   +-- tracking/
+|   |   |   +-- __init__.py
+|   |   |   \-- tracker.py
+|   |   \-- __init__.py
+|   +-- configs/
+|   |   +-- __init__.py
+|   |   \-- settings.py
+|   +-- guardrails/
+|   |   +-- __init__.py
+|   |   \-- validator.py
+|   +-- llm/
+|   |   +-- __init__.py
+|   |   \-- client.py
+|   +-- rag/
+|   |   +-- embeddings/
+|   |   |   +-- __init__.py
+|   |   |   \-- encoder.py
+|   |   +-- evaluation/
+|   |   |   +-- __init__.py
+|   |   |   \-- evaluate.py
+|   |   +-- ingestion/
+|   |   |   +-- __init__.py
+|   |   |   \-- loader.py
+|   |   +-- retrieval/
+|   |   |   +-- __init__.py
+|   |   |   \-- retriever.py
+|   |   +-- vectorstore/
+|   |   |   +-- __init__.py
+|   |   |   \-- store.py
+|   |   \-- __init__.py
+|   +-- safety/
+|   |   +-- __init__.py
+|   |   \-- prioritizer.py
+|   +-- schemas/
+|   |   +-- __init__.py
+|   |   +-- events.py
+|   |   \-- perception.py
+|   +-- speech/
+|   |   +-- stt/
+|   |   |   +-- __init__.py
+|   |   |   \-- recognizer.py
+|   |   +-- tts/
+|   |   |   +-- __init__.py
+|   |   |   \-- synthesizer.py
+|   |   \-- __init__.py
+|   +-- workers/
+|   |   +-- __init__.py
+|   |   \-- task_worker.py
+|   +-- __init__.py
+|   \-- README.md
++-- backend/
+|   +-- app/
+|   |   +-- application/
+|   |   |   +-- services/
+|   |   |   |   +-- __init__.py
+|   |   |   |   \-- assistant.py
+|   |   |   +-- __init__.py
+|   |   |   \-- events.py
+|   |   +-- core/
+|   |   |   +-- __init__.py
+|   |   |   \-- settings.py
+|   |   +-- domain/
+|   |   |   +-- entities/
+|   |   |   |   +-- __init__.py
+|   |   |   |   \-- objects.py
+|   |   |   +-- __init__.py
+|   |   |   \-- events.py
+|   |   +-- infrastructure/
+|   |   |   +-- persistence/
+|   |   |   |   +-- __init__.py
+|   |   |   |   \-- repository.py
+|   |   |   \-- __init__.py
+|   |   +-- presentation/
+|   |   |   +-- api/
+|   |   |   |   +-- __init__.py
+|   |   |   |   \-- health.py
+|   |   |   \-- __init__.py
+|   |   +-- __init__.py
+|   |   \-- main.py
+|   +-- migrations/
+|   +-- __init__.py
+|   \-- README.md
++-- data/
+|   +-- evaluation/
+|   |   \-- .gitkeep
+|   +-- interim/
+|   |   \-- cleaned/
+|   |       \-- .gitkeep
+|   +-- knowledge_base/
+|   |   \-- .gitkeep
+|   +-- manifests/
+|   |   +-- .gitkeep
+|   |   \-- README.md
+|   +-- processed/
+|   |   \-- yolo/
+|   |       +-- annotations/
+|   |       |   \-- .gitkeep
+|   |       +-- test/
+|   |       |   +-- images/
+|   |       |   |   \-- .gitkeep
+|   |       |   \-- labels/
+|   |       |       \-- .gitkeep
+|   |       +-- train/
+|   |       |   +-- images/
+|   |       |   |   \-- .gitkeep
+|   |       |   \-- labels/
+|   |       |       \-- .gitkeep
+|   |       \-- val/
+|   |           +-- images/
+|   |           |   \-- .gitkeep
+|   |           \-- labels/
+|   |               \-- .gitkeep
+|   +-- raw/
+|   |   \-- images/
+|   |       \-- .gitkeep
+|   \-- README.md
++-- data_engineering/
+|   +-- analysis/
+|   |   +-- __init__.py
+|   |   \-- dataset_profile.py
+|   +-- configs/
+|   |   +-- __init__.py
+|   |   +-- data.yaml
+|   |   \-- settings.py
+|   +-- dags/
+|   |   +-- __init__.py
+|   |   \-- dataset_pipeline.py
+|   +-- ingestion/
+|   |   +-- __init__.py
+|   |   \-- source_registry.py
+|   +-- pipelines/
+|   |   +-- __init__.py
+|   |   \-- etl.py
+|   +-- preprocessing/
+|   |   +-- __init__.py
+|   |   \-- images.py
+|   +-- utils/
+|   |   +-- __init__.py
+|   |   \-- logging.py
+|   +-- validation/
+|   |   +-- __init__.py
+|   |   \-- annotations.py
+|   +-- __init__.py
+|   \-- README.md
++-- docker/
+|   +-- postgres/
+|   |   \-- init/
+|   |       \-- README.md
+|   +-- qdrant/
+|   |   \-- config.yaml
+|   +-- redis/
+|   |   \-- redis.conf.example
+|   +-- Dockerfile.backend
+|   +-- Dockerfile.frontend
+|   \-- README.md
++-- docs/
+|   +-- architecture/
+|   |   \-- architecture_generale.md
+|   +-- datasets/
+|   |   \-- README.md
+|   +-- guides/
+|   |   \-- README.md
+|   +-- management/
+|   |   \-- README.md
+|   +-- reports/
+|   |   \-- README.md
+|   +-- requirements/
+|   |   \-- README.md
+|   +-- security/
+|   |   \-- README.md
+|   +-- uml/
+|   |   +-- architecture_components.puml
+|   |   +-- domain_classes.puml
+|   |   +-- sequence_assistance.puml
+|   |   \-- use_cases.puml
+|   \-- README.md
++-- frontend/
+|   +-- src/
+|   |   +-- components/
+|   |   |   +-- accessibility/
+|   |   |   |   \-- README.md
+|   |   |   +-- common/
+|   |   |   |   \-- README.md
+|   |   |   \-- layout/
+|   |   |       \-- README.md
+|   |   +-- hooks/
+|   |   |   \-- README.md
+|   |   +-- pages/
+|   |   |   \-- README.md
+|   |   +-- routes/
+|   |   |   \-- index.tsx
+|   |   +-- services/
+|   |   |   \-- README.md
+|   |   +-- stores/
+|   |   |   \-- README.md
+|   |   +-- styles/
+|   |   |   \-- global.css
+|   |   +-- types/
+|   |   |   \-- index.ts
+|   |   +-- utils/
+|   |   |   \-- README.md
+|   |   +-- App.tsx
+|   |   \-- main.tsx
+|   +-- tests/
+|   |   \-- skeleton.spec.ts
+|   \-- README.md
++-- hardware/
+|   +-- esp32_cam/
+|   |   \-- .gitkeep
+|   +-- raspberry_pi/
+|   |   \-- .gitkeep
+|   +-- simulator/
+|   |   \-- .gitkeep
+|   +-- tests/
+|   |   \-- .gitkeep
+|   +-- webcam/
+|   |   \-- .gitkeep
+|   \-- README.md
++-- mlops/
+|   +-- airflow/
+|   |   +-- airflow.cfg.example
+|   |   \-- README.md
+|   +-- deployment/
+|   |   \-- README.md
+|   +-- evidently/
+|   |   +-- evidently.yaml
+|   |   \-- README.md
+|   +-- grafana/
+|   |   \-- provisioning/
+|   |       +-- dashboards/
+|   |       |   +-- .gitkeep
+|   |       |   \-- README.md
+|   |       \-- datasources/
+|   |           \-- datasource.yml
+|   +-- mlflow/
+|   |   +-- mlflow.yaml
+|   |   \-- README.md
+|   +-- monitoring/
+|   |   \-- README.md
+|   +-- prometheus/
+|   |   \-- prometheus.yml
+|   \-- README.md
++-- models/
+|   +-- depth/
+|   |   \-- .gitkeep
+|   +-- detection/
+|   |   \-- .gitkeep
+|   +-- embeddings/
+|   |   \-- .gitkeep
+|   +-- model_cards/
+|   |   +-- .gitkeep
+|   |   \-- TEMPLATE.md
+|   +-- registry/
+|   |   \-- .gitkeep
+|   +-- stt/
+|   |   \-- .gitkeep
+|   +-- tts/
+|   |   \-- .gitkeep
+|   \-- README.md
++-- notebooks/
+|   +-- 01_exigences_et_architecture.ipynb
+|   +-- 02_inventaire_datasets_licences.ipynb
+|   +-- 03_eda_images.ipynb
+|   +-- 04_audit_qualite_annotations.ipynb
+|   +-- 05_recherche_doublons.ipynb
+|   +-- 06_distribution_classes.ipynb
+|   +-- 07_analyse_bounding_boxes.ipynb
+|   +-- 08_eda_profondeur.ipynb
+|   +-- 09_validation_donnees.ipynb
+|   +-- 10_pretraitement_images.ipynb
+|   +-- 11_conversion_format_yolo.ipynb
+|   +-- 12_revue_augmentations.ipynb
+|   +-- 13_separation_train_validation_test.ipynb
+|   +-- 14_evaluation_baseline_detection.ipynb
+|   +-- 15_experience_entrainement_detection.ipynb
+|   +-- 16_analyse_erreurs_detection.ipynb
+|   +-- 17_baseline_estimation_profondeur.ipynb
+|   +-- 18_calibration_distances.ipynb
+|   +-- 19_suivi_et_comprehension_scene.ipynb
+|   +-- 20_ingestion_documents_rag.ipynb
+|   +-- 21_evaluation_retrieval_rag.ipynb
+|   +-- 22_evaluation_workflow_multi_agents.ipynb
+|   +-- 23_evaluation_pipeline_vocal.ipynb
+|   +-- 24_latence_systeme_bout_en_bout.ipynb
+|   \-- README.md
++-- scripts/
+|   \-- README.md
++-- tests/
+|   +-- acceptance/
+|   |   +-- __init__.py
+|   |   \-- test_skeleton.py
+|   +-- accessibility/
+|   |   +-- __init__.py
+|   |   \-- test_skeleton.py
+|   +-- api/
+|   |   +-- __init__.py
+|   |   \-- test_skeleton.py
+|   +-- e2e/
+|   |   \-- skeleton.spec.ts
+|   +-- fixtures/
+|   |   +-- .gitkeep
+|   |   \-- __init__.py
+|   +-- integration/
+|   |   +-- __init__.py
+|   |   \-- test_skeleton.py
+|   +-- performance/
+|   |   +-- __init__.py
+|   |   \-- test_skeleton.py
+|   +-- security/
+|   |   +-- __init__.py
+|   |   \-- test_skeleton.py
+|   +-- unit/
+|   |   +-- __init__.py
+|   |   \-- test_skeleton.py
+|   +-- __init__.py
+|   \-- README.md
++-- training/
+|   +-- configs/
+|   |   +-- __init__.py
+|   |   \-- experiment.py
+|   +-- depth/
+|   |   +-- __init__.py
+|   |   \-- train.py
+|   +-- detection/
+|   |   +-- __init__.py
+|   |   \-- train.py
+|   +-- evaluation/
+|   |   +-- __init__.py
+|   |   \-- metrics.py
+|   +-- outputs/
+|   |   \-- .gitkeep
+|   +-- tracking/
+|   |   +-- __init__.py
+|   |   \-- mlflow_tracker.py
+|   +-- __init__.py
+|   \-- README.md
++-- .dockerignore
++-- .dvcignore
++-- .editorconfig
++-- .env.example
++-- .gitignore
++-- .pre-commit-config.yaml
++-- Cahier_des_charges_VisionAssist_AI.md
++-- docker-compose.dev.yml
++-- docker-compose.gpu.yml
++-- docker-compose.prod.yml
++-- docker-compose.yml
++-- dvc.yaml
++-- index.html
++-- Makefile
++-- package.json
++-- params.yaml
++-- playwright.config.ts
++-- PROJECT_STATUS.md
++-- PROJECT_STRUCTURE.md
++-- PROJECT_TREE.txt
++-- pyproject.toml
++-- pytest.ini
++-- README.md
++-- requirements-ai.txt
++-- requirements-dev.txt
++-- requirements.txt
++-- STRUCTURE_VERIFICATION_REPORT.md
++-- tsconfig.json
++-- User_Stories_VisionAssist_AI.md
+\-- vite.config.ts
