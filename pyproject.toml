@@ -1,0 +1,16 @@
+[project]
+name = "visionassist-ai"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "kagglehub==1.0.4",
+    "packaging>=26.4",
+    "pyarrow>=18,<26",
+    "pyyaml>=6,<7",
+    "tqdm>=4.66,<5",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]
