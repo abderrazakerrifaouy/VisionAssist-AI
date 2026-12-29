@@ -1,0 +1,6 @@
+path: "C:/Users/safiy/Desktop/Projet Fil Rouge/VisionAssist-AI/data/row"
+train: "images/train"
+val: "images/validation"
+test: "images/test"
+nc: 34
+names: ["person", "vehicle", "two_wheeler", "dog", "stairs", "pothole", "open_manhole", "closed_manhole", "puddle", "drain", "crosswalk", "pole", "short_post", "tree", "branch", "bush", "traffic_cone", "barrier", "roadblock", "hydrant", "trash_bin", "fence", "traffic_light", "sign", "door", "chair", "table", "sofa", "bed", "potted_plant", "wardrobe", "tactile_paving", "cable", "step"]
