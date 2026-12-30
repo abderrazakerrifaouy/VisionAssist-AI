@@ -4,6 +4,10 @@ Prototype expérimental de détection de 34 catégories d’objets et d’obstac
 
 ## Récupérer le modèle sur Windows
 
+**Lancement Windows** — Après le clonage de la branche `dev`, double-cliquer sur [VisionAssist-Windows.cmd](VisionAssist-Windows.cmd) avec Git et uv installés. Le lanceur utilise l’archive officielle du dossier Téléchargements si elle est présente, ou la récupère sur GitHub. Il contrôle les empreintes, installe Ultralytics dans `.venv` pour cette copie, teste le modèle sur CPU et ouvre le dossier dans VS Code si la commande `code` est disponible. Pour préserver un autre environnement, utiliser un nouveau clone. On peut aussi déposer l’archive sur le lanceur.
+
+### Commandes manuelles
+
 Utiliser Git, Python 3.11 ou plus récent et [uv](https://docs.astral.sh/uv/) pour le test. Les commandes suivantes créent un nouveau dossier. Si le dépôt existe déjà, travailler depuis une copie propre de la branche `dev`.
 
 ```powershell
@@ -22,6 +26,8 @@ uv run --no-project --python 3.12 training/visionassist/predict.py "C:\chemin\ru
 ```
 
 ## Résultats de validation
+
+Consulter les [39 époques](experiments/yolo26s-v1/results.csv), les [34 classes](experiments/yolo26s-v1/per_class.csv), la [matrice de confusion](experiments/yolo26s-v1/confusion_matrix.csv) et le [résumé](experiments/yolo26s-v1/summary.json) directement dans GitHub.
 
 Le modèle a atteint son meilleur score à l’époque **29**. Après dix époques sans amélioration, l’arrêt anticipé a terminé l’entraînement à l’époque **39 sur 50**. Utiliser `best.pt` pour les prédictions.
 
