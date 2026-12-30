@@ -1,2 +1,9 @@
 /data
 /reports
+/runs/
+/yolo*.pt
+/VisionAssist-YOLO26s-*.zip
+/.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
