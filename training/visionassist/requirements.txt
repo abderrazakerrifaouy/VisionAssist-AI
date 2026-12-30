@@ -1,0 +1,5 @@
+# Install on an environment with a compatible CUDA build of torch and torchvision.
+ultralytics==8.4.63
+kagglehub==1.0.4
+pyarrow>=18,<26
+PyYAML>=6,<7
