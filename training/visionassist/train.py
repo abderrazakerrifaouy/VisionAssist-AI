@@ -81,8 +81,8 @@ class Speed:
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--batch", type=int, default=64)
-    p.add_argument("--workers", type=int, default=12)
+    p.add_argument("--batch", type=int, help="Default 64 on fresh runs, previous value on resume")
+    p.add_argument("--workers", type=int, help="Default 12 on fresh runs, previous value on resume")
     p.add_argument("--name", default=DEFAULT)
     p.add_argument("--no-cache", action="store_true")
     p.add_argument("--resume", action="store_true")
@@ -101,7 +101,7 @@ def main():
         raise FileExistsError("Use --resume or choose a new --name")
     data, names = configure_data(run)
     train = dict(data=str(data), device=0, epochs=50, patience=10, imgsz=640,
-                 batch=args.batch, workers=args.workers, cache=False if args.no_cache else "ram",
+                 batch=args.batch or 64, workers=args.workers or 12, cache=False if args.no_cache else "ram",
                  amp=True, seed=42, deterministic=False, optimizer="auto", cls_pw=0., fraction=1.,
                  mosaic=0., close_mosaic=0, mixup=0., cutmix=0., copy_paste=0.,
                  val=True, plots=True, save=True, project=str(run.parent), name=args.name, exist_ok=True)
@@ -114,6 +114,9 @@ def main():
         old = model.ckpt["train_args"]
         if Path(old["save_dir"]) != run or Path(old["data"]) != data:
             raise ValueError("Use original workspace path for exact training resume")
+        overrides = dict(resume=True, device=0, batch=args.batch or old["batch"], workers=args.workers or old["workers"])
+        with (run/"input"/"resumes.jsonl").open("a") as log:
+            log.write(json.dumps(dict(after_epoch=model.ckpt["epoch"]+1, **overrides))+"\n")
     else:
         info = {"dataset":"abderrazakerrifaouy/visionassist-yolo26s-1c9b07496b/versions/1",
                 "splits":COUNTS, "names":names, "model":"yolo26s.pt", "settings":train,
@@ -126,7 +129,7 @@ def main():
     for event, cb in (("on_train_start", check_loaders), ("on_model_save", save_state),
                       ("on_train_epoch_start", speed.start), ("on_train_batch_end", speed.batch)):
         model.add_callback(event, cb)
-    model.train(**(dict(resume=True, device=0) if args.resume else train))
+    model.train(**(overrides if args.resume else train))
     if not (run/"weights/best.pt").exists():
         raise RuntimeError("No best checkpoint")
     print("TRAINING_COMPLETE", run)
